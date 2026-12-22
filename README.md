@@ -1,9 +1,3 @@
-Your README content is a good starting point. However, the content currently describes a different OrangeHRM project, while your actual GitHub repository is **Playwright-MCP** and your local project contains authentication, cart management, catalog browsing, checkout validation, and AI agent files.
-
-I recommend updating the README to match your actual project rather than uploading the OrangeHRM documentation as-is.
-
-Here is a polished README you can use as a starting point. I've retained the AI + MCP concepts and adapted the project details to your current folder structure.
-
 # 🎭 Playwright MCP – AI-Powered Test Automation
 
 A Proof of Concept demonstrating AI-powered browser test automation using **Playwright, TypeScript, and Model Context Protocol (MCP)**.
