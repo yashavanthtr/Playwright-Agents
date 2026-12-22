@@ -1,186 +1,260 @@
-🎭 Playwright MCP - AI-Powered Test Automation (OrangeHRM)
-Playwright TypeScript MCP OrangeHRM
+Your README content is a good starting point. However, the content currently describes a different OrangeHRM project, while your actual GitHub repository is **Playwright-MCP** and your local project contains authentication, cart management, catalog browsing, checkout validation, and AI agent files.
 
-A Proof of Concept project demonstrating AI-powered browser test automation using Playwright integrated with the Model Context Protocol (MCP). Tests are written in TypeScript using the Page Object Model (POM) design pattern, targeting the OrangeHRM demo application.
+I recommend updating the README to match your actual project rather than uploading the OrangeHRM documentation as-is.
 
-📋 Table of Contents
-Overview
-Architecture
-Tech Stack
-Project Structure
-Test Scenarios
-Getting Started
-Running Tests
-Page Object Model
-Data-Driven Testing
-Playwright MCP vs Playwright CLI
-Resources
-🎯 Overview
-This project showcases how AI + Playwright can automate browser testing using plain English prompts via the Model Context Protocol (MCP). Instead of writing every line of automation code manually, you describe what you want to test in natural language, and AI helps generate and execute the automation.
+Here is a polished README you can use as a starting point. I've retained the AI + MCP concepts and adapted the project details to your current folder structure.
 
-Key Concepts
-Component	Role	Analogy
-LLM (Large Language Model)	Understands requests & generates instructions	🧠 Brain
-Agent	Executes tasks automatically	⚡ Doer
-MCP (Model Context Protocol)	Connects AI with real tools (browsers, APIs, etc.)	🔗 Translator
-🏗 Architecture
-           Plain English Prompt
-                    │
-                    ▼
-        Large Language Model (LLM)
-                    │
-          Generates Instructions
-                    │
-                    ▼
-                AI Agent
-                    │
-         Executes the Instructions
-                    │
-                    ▼
-      Model Context Protocol (MCP)
-                    │
-     Connects to Real Applications
-                    │
-                    ▼
-          Playwright + Browser
-                    │
-                    ▼
-          Browser Automation
-💻 Tech Stack
-Technology	Purpose
-Playwright ^1.60	Browser automation framework
-TypeScript	Programming language
-MCP	AI-to-tool communication protocol
-csv-parse	CSV parsing for data-driven tests
-Node.js	Runtime environment
-📁 Project Structure
-├── 📂 pages/                          # Page Object Model classes
-│   ├── LoginPage.ts                   # Login page locators & actions
-│   └── PimPage.ts                     # PIM module locators & actions
-│
-├── 📂 tests/                          # Test specifications
-│   ├── example.spec.ts                # Sample Playwright test
-│   ├── orangehrm-login-data-driven.spec.ts       # Data-driven login (inline)
-│   ├── orangehrm-login-data-driven-csv.spec.ts   # Data-driven login (CSV)
-│   ├── orangehrm-logout.spec.ts                  # Logout flow test
-│   ├── orangehrm-admin-system-users.spec.ts      # Admin module test
-│   ├── orangehrm-buzz-post.spec.ts               # Buzz social feed test
-│   ├── pim-search.spec.ts                        # PIM employee search
-│   └── add-employee.spec.ts                      # Add employee (POM)
-│
-├── 📂 test_data/                     # Test data files
-│   └── loginData.csv                 # CSV test data for login
-│
-├── 📂 playwright-report/             # HTML test reports
-├── 📂 test-results/                  # Test execution artifacts
-│
-├── 📄 playwright.config.ts           # Playwright configuration
-├── 📄 package.json                   # Dependencies & scripts
-├── 📄 README.md                      # This file
-│
-├── 📄 Playwright_MCP_Guide.md        # Detailed MCP concepts guide
-├── 📄 PlaywrightMCP_Vs_CLI.md        # MCP vs CLI comparison
-├── 📄 playwright-context.md          # MCP test generator context
-├── 📄 playwright-context-pom.md      # MCP POM test generator context
-├── 📄 prompts.md                     # Sample AI prompts used
-└── 📄 notes.md                       # Architecture & concept notes
-🧪 Test Scenarios
-Test File	Description	Pattern
-orangehrm-login-data-driven.spec.ts	Login validation with inline data (valid + invalid credentials)	Data-Driven
-orangehrm-login-data-driven-csv.spec.ts	Login validation using CSV data source	Data-Driven (CSV)
-orangehrm-logout.spec.ts	Login, logout, and verify redirect to login page	Linear
-orangehrm-admin-system-users.spec.ts	Navigate to Admin → verify System Users page	Linear
-orangehrm-buzz-post.spec.ts	Post a message on Buzz feed and verify it appears	Linear
-pim-search.spec.ts	Search employees by name in PIM module	Linear
-add-employee.spec.ts	Add a new employee using Page Object Model	POM
-example.spec.ts	Default Playwright sample test	Linear
-🚀 Getting Started
-Prerequisites
-Node.js (v18 or later)
-npm
-Installation
-# Clone the repository
-git clone https://github.com/pavanoltraining/POC_Playwright_MCP_orangehrm.git
+# 🎭 Playwright MCP – AI-Powered Test Automation
 
-# Navigate to the project directory
-cd POC_Playwright_MCP_orangehrm
+A Proof of Concept demonstrating AI-powered browser test automation using **Playwright, TypeScript, and Model Context Protocol (MCP)**.
 
-# Install dependencies
+This project explores how AI agents can plan, generate, execute, and heal browser automation tests using natural-language instructions and Playwright tools.
+
+## 🎯 Project Overview
+
+The objective is to combine traditional Playwright automation with AI-powered testing capabilities.
+
+The project demonstrates:
+
+- AI-assisted test planning and generation.
+- Browser automation using Playwright and TypeScript.
+- Page Object Model (POM) principles.
+- Authentication and session validation.
+- E-commerce workflows.
+- AI-assisted test failure analysis and healing.
+- GitHub Actions integration for CI/CD execution.
+
+## 🏗️ Architecture
+
+```
+          Natural Language Prompt
+                   |
+                   v
+          Large Language Model
+                   |
+                   v
+              AI Agents
+                   |
+          +--------+--------+
+          |        |        |
+        Planner Generator Healer
+          |        |        |
+          +--------+--------+
+                   |
+                   v
+             MCP Server
+                   |
+                   v
+           Playwright Tools
+                   |
+                   v
+              Browser
+                   |
+                   v
+          Application Testing
+```
+
+## 💻 Tech Stack
+
+| Technology     | Purpose                               |
+| -------------- | ------------------------------------- |
+| Playwright     | Browser automation                    |
+| TypeScript     | Programming language                  |
+| Node.js        | Runtime environment                   |
+| MCP            | AI-to-tool communication              |
+| Git & GitHub   | Version control                       |
+| GitHub Actions | CI/CD automation                      |
+| VS Code        | Development environment               |
+| AI Agents      | Test planning, generation and healing |
+
+## 📁 Project Structure
+
+```
+Playwright_Agents/
+│
+├── .github/
+│   ├── agents/
+│   │   ├── playwright-test-generator.agent.md
+│   │   ├── playwright-test-healer.agent.md
+│   │   └── playwright-test-planner.agent.md
+│   │
+│   └── workflows/
+│       ├── copilot-setup-steps.yml
+│       └── playwright.yml
+│
+├── .vscode/
+│   └── mcp.json
+│
+├── spec/
+│   └── test.plan.md
+│
+├── specs/
+│   └── README.md
+│
+├── tests/
+│   ├── authentication.spec.ts
+│   ├── authentication-errors.spec.ts
+│   ├── cart-management.spec.ts
+│   ├── cart-state.spec.ts
+│   ├── catalog-browse.spec.ts
+│   ├── catalog-sort.spec.ts
+│   ├── checkout-validation.spec.ts
+│   ├── logout.spec.ts
+│   └── seed.spec.ts
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+└── Playwright_agents_guide.md
+```
+
+## 🤖 AI Agents
+
+The project includes three specialized AI agents.
+
+### 1. Playwright Test Planner
+
+- Understands application requirements.
+- Identifies test scenarios.
+- Creates structured test plans.
+- Covers positive and negative scenarios.
+
+### 2. Playwright Test Generator
+
+- Converts test scenarios into Playwright automation scripts.
+- Generates TypeScript test cases.
+- Follows existing project conventions.
+
+### 3. Playwright Test Healer
+
+- Analyzes failed test executions.
+- Investigates locator and assertion failures.
+- Suggests fixes for broken automation scripts.
+
+## 🧪 Test Scenarios
+
+| Test File                     | Description                         |
+| ----------------------------- | ----------------------------------- |
+| authentication.spec.ts        | Authentication and login validation |
+| authentication-errors.spec.ts | Negative authentication scenarios   |
+| cart-management.spec.ts       | Shopping cart functionality         |
+| cart-state.spec.ts            | Cart state validation               |
+| catalog-browse.spec.ts        | Product catalog browsing            |
+| catalog-sort.spec.ts          | Product sorting                     |
+| checkout-validation.spec.ts   | Checkout validation                 |
+| logout.spec.ts                | Logout functionality                |
+| seed.spec.ts                  | Test data preparation               |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (compatible with your Playwright version)
+- npm
+- Git
+- Visual Studio Code
+- GitHub Copilot / compatible AI client for MCP workflows
+
+### Installation
+
+Clone the repository:
+
+```
+git clone https://github.com/yashavanthtr/Playwright-MCP.git
+```
+
+Navigate to the project:
+
+```
+cd Playwright-MCP
+```
+
+Install dependencies:
+
+```
 npm install
+```
 
-# Install Playwright browsers
-npx playwright install chromium
-▶️ Running Tests
-Run all tests
+Install Playwright browsers:
+
+```
+npx playwright install
+```
+
+### ▶️ Running Tests
+
+Run all tests:
+
+```
 npx playwright test
-Run a specific test file
-npx playwright test tests/orangehrm-login-data-driven.spec.ts
-Run tests in UI mode
+```
+
+Run a specific test:
+
+```
+npx playwright test tests/authentication.spec.ts
+```
+
+Run tests in headed mode:
+
+```
+npx playwright test --headed
+```
+
+Run in UI mode:
+
+```
 npx playwright test --ui
-View HTML report
-npx playwright show-report
-Run with debug mode
+```
+
+Run in debug mode:
+
+```
 npx playwright test --debug
-🧩 Page Object Model
-The project uses the Page Object Model (POM) design pattern for maintainable and reusable test code.
+```
 
-Example: LoginPage.ts
-export class LoginPage {
-  readonly usernameInput = page.getByPlaceholder("Username");
-  readonly passwordInput = page.getByPlaceholder("Password");
-  readonly loginButton = page.getByRole("button", { name: "Login" });
+View HTML report:
 
-  async login(username: string, password: string) {
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
-  }
-}
-Example: PimPage.ts
-export class PimPage {
-  async navigateToPim() {
-    /* ... */
-  }
-  async openAddEmployee() {
-    /* ... */
-  }
-  async addEmployee(firstName: string, lastName: string) {
-    /* ... */
-  }
-}
-📊 Data-Driven Testing
-Inline Data-Driven
-Tests login with multiple credentials defined inline:
+```
+npx playwright show-report
+```
 
-Username	Password	Expected Result
-Admin	admin123	Dashboard
-fakeuser	fakepass	Invalid credentials
-ESSUser1	ess123	Invalid credentials
-CSV Data-Driven
-Tests read test cases from test_data/loginData.csv:
+## 🔄 CI/CD Integration
 
-Username,Password,Expected
-Admin,admin123,Dashboard
-fakeuser,fakepass,Invalid credentials
-ESSUser1,ess123,Invalid credentials
-🤖 Playwright MCP vs Playwright CLI
-Feature	Playwright CLI	Playwright MCP
-Purpose	Command-line tool for Playwright	AI bridge between LLM and Playwright
-Used By	Developers & Testers	AI Agents
-Input	Terminal commands	Natural language prompts
-Browser Control	Directly through Playwright scripts	Through AI + MCP Server
-Requires Coding	Yes	Minimal coding
-Generates Code	No	Yes (AI-generated)
-Executes Tests	Yes	Yes
-Uses Accessibility Tree	No	Yes
-Supports AI Automation	No	Yes
-Best For	Traditional automation	AI-powered automation
-📚 Resources
-Playwright Documentation
-Model Context Protocol
-OrangeHRM Demo
-GitHub Repository
-📄 License
-This project is for educational and demonstration purposes only.
+This project includes a GitHub Actions workflow.
 
-Built with ❤️ using Playwright + MCP + AI
+The workflow is designed to execute Playwright tests automatically through GitHub Actions.
+
+Workflow file:
+
+```
+.github/workflows/playwright.yml
+```
+
+## 🔗 Playwright MCP vs Playwright CLI
+
+| Feature          | Playwright CLI                | Playwright MCP                    |
+| ---------------- | ----------------------------- | --------------------------------- |
+| Interaction      | Terminal commands and scripts | AI-connected tools                |
+| Primary user     | Developer / Tester            | AI agent                          |
+| Browser control  | Playwright APIs               | MCP-connected Playwright tools    |
+| Test generation  | Manually or AI-assisted       | AI-assisted                       |
+| Test execution   | Yes                           | Through connected tools/workflows |
+| Natural language | Not native                    | Supported through AI              |
+| Best suited for  | Traditional automation        | AI-assisted browser automation    |
+
+## 📚 Learning Resources
+
+- [Playwright Documentation](https://playwright.dev/)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [GitHub Actions](https://docs.github.com/en/actions)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+
+## 📄 License
+
+This project is intended for educational and demonstration purposes.
+
+---
+
+**Built with ❤️ using Playwright + TypeScript + MCP + AI Agents.**
