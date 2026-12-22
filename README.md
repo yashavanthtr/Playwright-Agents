@@ -1,65 +1,63 @@
-# 🎭 Playwright MCP – AI-Powered Test Automation
+# 🎭 POC Playwright Agents – SauceDemo
 
-A Proof of Concept demonstrating AI-powered browser test automation using **Playwright, TypeScript, and Model Context Protocol (MCP)**.
+A Proof of Concept demonstrating AI-assisted test automation using **Playwright, TypeScript, and Playwright Test Agents** against the SauceDemo demo application.
 
-This project explores how AI agents can plan, generate, execute, and heal browser automation tests using natural-language instructions and Playwright tools.
+This project explores how AI agents can assist in test planning, test generation, browser execution, and test failure analysis.
 
 ## 🎯 Project Overview
 
-The objective is to combine traditional Playwright automation with AI-powered testing capabilities.
+The project demonstrates an AI-driven Playwright testing workflow that helps:
 
-The project demonstrates:
+- Generate test strategies from Product Requirements Documents (PRDs).
+- Create structured test plans from application requirements.
+- Generate Playwright test specifications from test plans.
+- Execute end-to-end tests against a real browser.
+- Analyze and repair failing locators or assertions when UI behavior changes.
 
-- AI-assisted test planning and generation.
-- Browser automation using Playwright and TypeScript.
-- Page Object Model (POM) principles.
-- Authentication and session validation.
-- E-commerce workflows.
-- AI-assisted test failure analysis and healing.
-- GitHub Actions integration for CI/CD execution.
+**Application Under Test:** [SauceDemo](https://www.saucedemo.com)
 
-## 🏗️ Architecture
+## 🏗️ Project Architecture
 
 ```
-          Natural Language Prompt
-                   |
-                   v
-          Large Language Model
-                   |
-                   v
-              AI Agents
-                   |
-          +--------+--------+
-          |        |        |
-        Planner Generator Healer
-          |        |        |
-          +--------+--------+
-                   |
-                   v
-             MCP Server
-                   |
-                   v
-           Playwright Tools
-                   |
-                   v
-              Browser
-                   |
-                   v
-          Application Testing
+       Product Requirements Document
+                    |
+                    v
+             Playwright Planner
+                    |
+                    v
+                Test Plan
+                    |
+                    v
+            Playwright Generator
+                    |
+                    v
+           Playwright Test Specs
+                    |
+                    v
+             Browser Execution
+                    |
+                    v
+             Test Results
+                    |
+                    v
+              Test Healer
+                    |
+                    v
+           Failure Analysis & Fixes
 ```
 
-## 💻 Tech Stack
+## 💻 Technology Stack
 
-| Technology     | Purpose                               |
-| -------------- | ------------------------------------- |
-| Playwright     | Browser automation                    |
-| TypeScript     | Programming language                  |
-| Node.js        | Runtime environment                   |
-| MCP            | AI-to-tool communication              |
-| Git & GitHub   | Version control                       |
-| GitHub Actions | CI/CD automation                      |
-| VS Code        | Development environment               |
-| AI Agents      | Test planning, generation and healing |
+| Technology             | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| Playwright             | End-to-end browser automation                |
+| TypeScript             | Programming language                         |
+| Node.js                | JavaScript runtime                           |
+| Playwright Test Agents | AI-assisted planning, generation and healing |
+| Git & GitHub           | Version control                              |
+| GitHub Actions         | CI/CD automation                             |
+| SauceDemo              | Application under test                       |
+| VS Code                | Development environment                      |
 
 ## 📁 Project Structure
 
@@ -68,87 +66,80 @@ Playwright_Agents/
 │
 ├── .github/
 │   ├── agents/
+│   │   ├── playwright-test-planner.agent.md
 │   │   ├── playwright-test-generator.agent.md
-│   │   ├── playwright-test-healer.agent.md
-│   │   └── playwright-test-planner.agent.md
+│   │   └── playwright-test-healer.agent.md
 │   │
 │   └── workflows/
 │       ├── copilot-setup-steps.yml
 │       └── playwright.yml
 │
-├── .vscode/
-│   └── mcp.json
-│
-├── spec/
-│   └── test.plan.md
-│
 ├── specs/
-│   └── README.md
+│   ├── README.md
+│   └── sauce-demo-core-user-operations.plan.md
 │
 ├── tests/
-│   ├── authentication.spec.ts
-│   ├── authentication-errors.spec.ts
-│   ├── cart-management.spec.ts
-│   ├── cart-state.spec.ts
-│   ├── catalog-browse.spec.ts
-│   ├── catalog-sort.spec.ts
-│   ├── checkout-validation.spec.ts
-│   ├── logout.spec.ts
-│   └── seed.spec.ts
+│   ├── browse-products-and-add-to-cart.spec.ts
+│   ├── checkout-with-required-information-and-complete-purchase.spec.ts
+│   ├── login-with-valid-credentials.spec.ts
+│   ├── logout-and-reset-application-state.spec.ts
+│   ├── seed.spec.ts
+│   └── view-cart-and-modify-order.spec.ts
 │
+├── .playwright-mcp/
 ├── .gitignore
+├── Playwright_agents_guide.md
+├── SauceDemo_PRD.md
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.ts
-└── Playwright_agents_guide.md
+└── README.md
 ```
 
-## 🤖 AI Agents
+## 🤖 Playwright AI Agent Workflow
 
-The project includes three specialized AI agents.
+This project uses three specialized agents:
 
-### 1. Playwright Test Planner
+### 1. Playwright Planner Agent
 
-- Understands application requirements.
-- Identifies test scenarios.
+- Reads and understands application requirements.
+- Identifies functional scenarios.
 - Creates structured test plans.
-- Covers positive and negative scenarios.
+- Covers positive and negative test cases.
 
-### 2. Playwright Test Generator
+### 2. Playwright Generator Agent
 
-- Converts test scenarios into Playwright automation scripts.
-- Generates TypeScript test cases.
-- Follows existing project conventions.
+- Reads the generated test plan.
+- Converts scenarios into Playwright TypeScript scripts.
+- Creates reusable and maintainable automation tests.
+- Follows Playwright testing conventions.
 
-### 3. Playwright Test Healer
+### 3. Playwright Healer Agent
 
 - Analyzes failed test executions.
-- Investigates locator and assertion failures.
-- Suggests fixes for broken automation scripts.
+- Identifies potential locator and assertion issues.
+- Suggests corrections to failing automation scripts.
+- Helps maintain test stability when UI behavior changes.
 
-## 🧪 Test Scenarios
+## 🧪 Included Test Scenarios
 
-| Test File                     | Description                         |
-| ----------------------------- | ----------------------------------- |
-| authentication.spec.ts        | Authentication and login validation |
-| authentication-errors.spec.ts | Negative authentication scenarios   |
-| cart-management.spec.ts       | Shopping cart functionality         |
-| cart-state.spec.ts            | Cart state validation               |
-| catalog-browse.spec.ts        | Product catalog browsing            |
-| catalog-sort.spec.ts          | Product sorting                     |
-| checkout-validation.spec.ts   | Checkout validation                 |
-| logout.spec.ts                | Logout functionality                |
-| seed.spec.ts                  | Test data preparation               |
+| Test Scenario    | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| Login            | Validate login using valid credentials           |
+| Product browsing | Browse products and add items to cart            |
+| Cart management  | View, modify and validate cart contents          |
+| Checkout         | Enter required information and complete purchase |
+| Logout           | Logout and reset application state               |
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (compatible with your Playwright version)
+- Node.js 18 or later
 - npm
 - Git
 - Visual Studio Code
-- GitHub Copilot / compatible AI client for MCP workflows
+- GitHub Copilot or a compatible environment for the configured AI agent workflow
 
 ### Installation
 
@@ -158,7 +149,7 @@ Clone the repository:
 git clone https://github.com/yashavanthtr/Playwright-MCP.git
 ```
 
-Navigate to the project:
+Navigate to the project directory:
 
 ```
 cd Playwright-MCP
@@ -176,7 +167,7 @@ Install Playwright browsers:
 npx playwright install
 ```
 
-### ▶️ Running Tests
+## ▶️ Running Tests
 
 Run all tests:
 
@@ -187,7 +178,7 @@ npx playwright test
 Run a specific test:
 
 ```
-npx playwright test tests/authentication.spec.ts
+npx playwright test tests/login-with-valid-credentials.spec.ts
 ```
 
 Run tests in headed mode:
@@ -196,19 +187,19 @@ Run tests in headed mode:
 npx playwright test --headed
 ```
 
-Run in UI mode:
+Run tests in UI mode:
 
 ```
 npx playwright test --ui
 ```
 
-Run in debug mode:
+Run tests in debug mode:
 
 ```
 npx playwright test --debug
 ```
 
-View HTML report:
+View the HTML report:
 
 ```
 npx playwright show-report
@@ -216,39 +207,27 @@ npx playwright show-report
 
 ## 🔄 CI/CD Integration
 
-This project includes a GitHub Actions workflow.
-
-The workflow is designed to execute Playwright tests automatically through GitHub Actions.
-
-Workflow file:
+The repository includes a GitHub Actions workflow:
 
 ```
 .github/workflows/playwright.yml
 ```
 
-## 🔗 Playwright MCP vs Playwright CLI
-
-| Feature          | Playwright CLI                | Playwright MCP                    |
-| ---------------- | ----------------------------- | --------------------------------- |
-| Interaction      | Terminal commands and scripts | AI-connected tools                |
-| Primary user     | Developer / Tester            | AI agent                          |
-| Browser control  | Playwright APIs               | MCP-connected Playwright tools    |
-| Test generation  | Manually or AI-assisted       | AI-assisted                       |
-| Test execution   | Yes                           | Through connected tools/workflows |
-| Natural language | Not native                    | Supported through AI              |
-| Best suited for  | Traditional automation        | AI-assisted browser automation    |
+This workflow is intended to automate Playwright test execution through GitHub Actions.
 
 ## 📚 Learning Resources
 
 - [Playwright Documentation](https://playwright.dev/)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [GitHub Actions](https://docs.github.com/en/actions)
+- [Playwright Test Agents](https://playwright.dev/docs/test-agents)
+- [SauceDemo Application](https://www.saucedemo.com)
+- [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 
 ## 📄 License
 
-This project is intended for educational and demonstration purposes.
+This project is intended for educational, experimentation, and proof-of-concept purposes.
 
 ---
 
-**Built with ❤️ using Playwright + TypeScript + MCP + AI Agents.**
+**Built with ❤️ using Playwright + TypeScript + AI Agents.**
+
